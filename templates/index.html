@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Todo List</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">DAILY PLANNER</p><h1>My Todo List</h1><p class="sub">A simple place to keep track of things.</p>
+    <form class="add-form" action="{{ url_for('add_todo') }}" method="post">
+      <input name="title" placeholder="What needs to be done?" maxlength="200" required>
+      <button type="submit">Add task</button>
+    </form>
+    <ul class="todos">
+      {% for todo in todos %}
+      <li class="todo {% if todo.completed %}completed{% endif %}">
+        <form action="{{ url_for('toggle_todo', todo_id=todo.id) }}" method="post"><button class="check" aria-label="Toggle complete">{% if todo.completed %}✓{% endif %}</button></form>
+        <span>{{ todo.title }}</span>
+        <form class="delete-form" action="{{ url_for('delete_todo', todo_id=todo.id) }}" method="post"><button class="delete" aria-label="Delete task">×</button></form>
+      </li>
+      {% else %}<li class="empty">No tasks yet. Add your first task above.</li>{% endfor %}
+    </ul>
+    <footer>{{ todos|length }} task{% if todos|length != 1 %}s{% endif %} in your list</footer>
+  </main>
+</body>
+</html>
