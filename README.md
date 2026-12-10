@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Flask Prisma Todo
 
 A small server-rendered Todo app using Flask, Jinja2, Prisma Client Python, and SQLite. It does not expose REST API endpoints and does not use React or browser `fetch()`; normal HTML forms submit to Flask routes.
